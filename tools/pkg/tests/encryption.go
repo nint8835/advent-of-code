@@ -1,11 +1,13 @@
 package tests
 
 import (
+	_ "embed"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"filippo.io/age"
 	"filippo.io/age/armor"
@@ -14,22 +16,24 @@ import (
 	"github.com/nint8835/advent-of-code/tools/pkg/utils"
 )
 
+//go:embed fixtures.age.pub
+var fixtureRecipient string
+
 func makeIdentity() (age.Identity, error) {
-	secretKey := os.Getenv("AOC_SECRET_KEY")
+	secretKey := strings.TrimSpace(os.Getenv("AOC_AGE_IDENTITY"))
 	if secretKey == "" {
-		return nil, ErrSecretKeyUnset
+		return nil, ErrAgeIdentityUnset
 	}
 
-	return age.NewScryptIdentity(secretKey)
+	identity, err := age.ParseX25519Identity(secretKey)
+	if err != nil {
+		return nil, errors.New("AOC_AGE_IDENTITY must contain a valid age X25519 private key")
+	}
+	return identity, nil
 }
 
 func makeRecipient() (age.Recipient, error) {
-	secretKey := os.Getenv("AOC_SECRET_KEY")
-	if secretKey == "" {
-		return nil, ErrSecretKeyUnset
-	}
-
-	return age.NewScryptRecipient(secretKey)
+	return age.ParseX25519Recipient(strings.TrimSpace(fixtureRecipient))
 }
 
 var inputFileName = "input.txt"
@@ -121,7 +125,7 @@ func EncryptAllFiles() error {
 func decryptFile(path string) error {
 	i, err := makeIdentity()
 	if err != nil {
-		return fmt.Errorf("failed to create recipient: %w", err)
+		return fmt.Errorf("failed to create identity: %w", err)
 	}
 
 	encryptedFilePath := path + ".enc"
@@ -132,18 +136,18 @@ func decryptFile(path string) error {
 	}
 	defer utils.DeferClose(inputFile)
 
-	outputFile, err := os.Create(path)
-	if err != nil {
-		return fmt.Errorf("failed to create output file: %w", err)
-	}
-	defer utils.DeferClose(outputFile)
-
 	armorReader := armor.NewReader(inputFile)
 
 	decryptedOut, err := age.Decrypt(armorReader, i)
 	if err != nil {
 		return fmt.Errorf("failed to create decryption reader: %w", err)
 	}
+
+	outputFile, err := os.Create(path)
+	if err != nil {
+		return fmt.Errorf("failed to create output file: %w", err)
+	}
+	defer utils.DeferClose(outputFile)
 
 	_, err = io.Copy(outputFile, decryptedOut)
 	if err != nil {

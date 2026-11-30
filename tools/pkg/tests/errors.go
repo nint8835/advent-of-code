@@ -4,8 +4,8 @@ import (
 	"errors"
 )
 
-// ErrSecretKeyUnset is returned when the AOC_SECRET_KEY environment variable is not set
-var ErrSecretKeyUnset = errors.New("AOC_SECRET_KEY is not set")
+// ErrAgeIdentityUnset is returned when AOC_AGE_IDENTITY is empty.
+var ErrAgeIdentityUnset = errors.New("AOC_AGE_IDENTITY is not set")
 
 // ErrNoSolutionFile is returned when no solution file is found in the day's directory
 var ErrNoSolutionFile = errors.New("no solution file found")

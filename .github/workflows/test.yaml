@@ -37,7 +37,7 @@ jobs:
         run: go run . tests decrypt
         working-directory: tools
         env:
-          AOC_SECRET_KEY: ${{ secrets.AOC_SECRET_KEY }}
+          AOC_AGE_IDENTITY: ${{ secrets.AOC_AGE_IDENTITY }}
 
       - name: Run tests
         run: go run . tests run
