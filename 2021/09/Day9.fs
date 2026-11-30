@@ -17,10 +17,12 @@ let calculateLowPointsSum (grid: int[,]) : int =
         for y = 0 to height do
             let pointsToCheck =
                 Array.concat
-                    [| if x <> 0 then [| (y, x - 1) |] else [||]
-                       if x < width then [| (y, x + 1) |] else [||]
-                       if y <> 0 then [| (y - 1, x) |] else [||]
-                       if y < height then [| (y + 1, x) |] else [||] |]
+                    [|
+                        if x <> 0 then [| (y, x - 1) |] else [||]
+                        if x < width then [| (y, x + 1) |] else [||]
+                        if y <> 0 then [| (y - 1, x) |] else [||]
+                        if y < height then [| (y + 1, x) |] else [||]
+                    |]
 
             let lowerPoints =
                 pointsToCheck

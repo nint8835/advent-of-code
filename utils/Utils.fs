@@ -140,10 +140,12 @@ module Array2D =
             | NeighbourMode.Orthogonal -> [| (0, -1); (-1, 0); (1, 0); (0, 1) |]
             | NeighbourMode.Diagonal -> [| (-1, -1); (1, -1); (-1, 1); (1, 1) |]
             | NeighbourMode.OrthogonalAndDiagonal ->
-                [| for dy in -1 .. 1 do
-                       for dx in -1 .. 1 do
-                           if dx <> 0 || dy <> 0 then
-                               yield (dx, dy) |]
+                [|
+                    for dy in -1 .. 1 do
+                        for dx in -1 .. 1 do
+                            if dx <> 0 || dy <> 0 then
+                                yield (dx, dy)
+                |]
 
 
         offsets

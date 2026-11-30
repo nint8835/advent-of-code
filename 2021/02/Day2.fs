@@ -22,20 +22,24 @@ let getFinalPosition useAim (inputData: (string * int)[]) : Position =
         | _ -> failwith "Invalid direction")
     |> Array.fold
         (fun acc movement ->
-            { x = acc.x + movement.forward
-              y =
-                if not useAim then
-                    acc.y - movement.up + movement.down
-                else
-                    acc.y + movement.forward * acc.aim
-              aim =
-                if not useAim then
-                    acc.aim
-                else
-                    acc.aim + movement.down - movement.up })
-        { x = 0
-          y = 0
-          aim = if not useAim then 1 else 0 }
+            {
+                x = acc.x + movement.forward
+                y =
+                    if not useAim then
+                        acc.y - movement.up + movement.down
+                    else
+                        acc.y + movement.forward * acc.aim
+                aim =
+                    if not useAim then
+                        acc.aim
+                    else
+                        acc.aim + movement.down - movement.up
+            })
+        {
+            x = 0
+            y = 0
+            aim = if not useAim then 1 else 0
+        }
 
 let solve () =
     let partA = inputData |> getFinalPosition false

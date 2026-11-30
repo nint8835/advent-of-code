@@ -6,19 +6,23 @@ open System.Text.RegularExpressions
 let lineRegex = Regex("^(\d+)-(\d+) (\w): (\w+)$")
 
 type PasswordEntry =
-    { Min: int
-      Max: int
-      Letter: char
-      Password: string }
+    {
+        Min: int
+        Max: int
+        Letter: char
+        Password: string
+    }
 
 let inputData =
     File.ReadAllLines "input.txt"
     |> Array.map lineRegex.Match
     |> Array.map (fun m ->
-        { Min = int m.Groups.[1].Value
-          Max = int m.Groups.[2].Value
-          Letter = m.Groups.[3].Value.[0]
-          Password = m.Groups.[4].Value })
+        {
+            Min = int m.Groups.[1].Value
+            Max = int m.Groups.[2].Value
+            Letter = m.Groups.[3].Value.[0]
+            Password = m.Groups.[4].Value
+        })
 
 let solve () =
     inputData

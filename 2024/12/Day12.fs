@@ -11,9 +11,11 @@ let inputData =
 let inputWidth, inputHeight = inputData.GetLength 1, inputData.GetLength 0
 
 type Plot =
-    { Perimeter: int
-      Area: int
-      Coordinates: Set<int * int> }
+    {
+        Perimeter: int
+        Area: int
+        Coordinates: Set<int * int>
+    }
 
 [<TailCall>]
 let rec discoverPlotSize
@@ -43,19 +45,23 @@ let rec discoverPlotSize
             discoverPlotSize
                 (remainingPoints |> Array.append samePlants)
                 (seenPoints |> Set.add target)
-                { Perimeter = currentPlot.Perimeter + 4 - samePlants.Length
-                  Area = currentPlot.Area + 1
-                  Coordinates = currentPlot.Coordinates |> Set.add target }
+                {
+                    Perimeter = currentPlot.Perimeter + 4 - samePlants.Length
+                    Area = currentPlot.Area + 1
+                    Coordinates = currentPlot.Coordinates |> Set.add target
+                }
 
 let countCorners (plot: Plot) : int =
     let outerCorners =
         plot.Coordinates
         |> Set.toArray
         |> Array.map (fun (x, y) ->
-            [| [| (x - 1, y); (x, y - 1) |]
-               [| (x, y - 1); (x + 1, y) |]
-               [| (x - 1, y); (x, y + 1) |]
-               [| (x, y + 1); (x + 1, y) |] |]
+            [|
+                [| (x - 1, y); (x, y - 1) |]
+                [| (x, y - 1); (x + 1, y) |]
+                [| (x - 1, y); (x, y + 1) |]
+                [| (x, y + 1); (x + 1, y) |]
+            |]
             |> Array.filter (fun coords ->
                 coords
                 |> Array.forall (fun coord ->
@@ -67,10 +73,12 @@ let countCorners (plot: Plot) : int =
         plot.Coordinates
         |> Set.toArray
         |> Array.map (fun (x, y) ->
-            [| ([| (x - 1, y); (x, y - 1) |], (x - 1, y - 1))
-               ([| (x, y - 1); (x + 1, y) |], (x + 1, y - 1))
-               ([| (x - 1, y); (x, y + 1) |], (x - 1, y + 1))
-               ([| (x, y + 1); (x + 1, y) |], (x + 1, y + 1)) |]
+            [|
+                ([| (x - 1, y); (x, y - 1) |], (x - 1, y - 1))
+                ([| (x, y - 1); (x + 1, y) |], (x + 1, y - 1))
+                ([| (x - 1, y); (x, y + 1) |], (x - 1, y + 1))
+                ([| (x, y + 1); (x + 1, y) |], (x + 1, y + 1))
+            |]
             |> Array.filter (fun (coords, diag) ->
                 coords
                 |> Array.forall (fun coord ->
@@ -95,9 +103,11 @@ let plots =
                     discoverPlotSize
                         [| target |]
                         seenPoints
-                        { Perimeter = 0
-                          Area = 0
-                          Coordinates = Set.empty }
+                        {
+                            Perimeter = 0
+                            Area = 0
+                            Coordinates = Set.empty
+                        }
 
                 newSeenPoints, plots |> Array.append [| plotSize |])
         (Set.empty, [||])

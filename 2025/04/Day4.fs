@@ -20,7 +20,9 @@ let locateRemovablePaper (input: int[,]) : (int * int)[] =
     |> Array.filter (fun (x, y) ->
         (input
          |> Array2D.neighbourValues OrthogonalAndDiagonal x y
-         |> Array.sum) < 4)
+         |> Array.sum)
+            <
+            4)
 
 [<TailCall>]
 let rec removeAllReachablePaper (totalRemoved: int) (input: int[,]) =

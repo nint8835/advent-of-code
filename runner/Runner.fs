@@ -7,9 +7,11 @@ let NullToOption (v: 'T | null) : Option<'T> =
     | nonNullVal -> Some nonNullVal
 
 type SolutionDay =
-    { Day: string
-      Year: string
-      Path: DirectoryInfo }
+    {
+        Day: string
+        Year: string
+        Path: DirectoryInfo
+    }
 
 let GetDay (targetFile: string) : Result<SolutionDay, string> =
     targetFile
@@ -23,9 +25,11 @@ let GetDay (targetFile: string) : Result<SolutionDay, string> =
         |> NullToOption
         |> function
             | Some yearFolder ->
-                { Day = dayFolder.Name
-                  Year = yearFolder.Name
-                  Path = dayFolder }
+                {
+                    Day = dayFolder.Name
+                    Year = yearFolder.Name
+                    Path = dayFolder
+                }
                 |> Ok
             | None -> Error "year folder not found")
 

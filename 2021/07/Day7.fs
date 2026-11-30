@@ -34,12 +34,15 @@ let calculateTotalCost
     : PositionCost =
     startingPositions
     |> Array.map (fun startPosition ->
-        { cost = getFuelCost startPosition targetPosition costMode
-          position = targetPosition })
+        {
+            cost = getFuelCost startPosition targetPosition costMode
+            position = targetPosition
+        })
     |> Array.fold
         (fun acc position ->
             { acc with
-                cost = acc.cost + position.cost })
+                cost = acc.cost + position.cost
+            })
         { position = targetPosition; cost = 0 }
 
 /// Find the cheapest position for a given cost mode.

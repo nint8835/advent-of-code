@@ -8,13 +8,15 @@ open AdventOfCode.Solutions.Utils
 #nowarn "FS0025"
 
 type ProgramState =
-    { A: int
-      B: int
-      C: int
+    {
+        A: int
+        B: int
+        C: int
 
-      PC: int
+        PC: int
 
-      Out: int[] }
+        Out: int[]
+    }
 
 type Operand =
     | Combo of int
@@ -64,39 +66,47 @@ let executeInstruction
     | Adv operand ->
         { state with
             A = (state.A / (pown 2 (getOperandValue state operand)))
-            PC = state.PC + 1 }
+            PC = state.PC + 1
+        }
     | Bxl operand ->
         { state with
             B = (state.B ^^^ (getOperandValue state operand))
-            PC = state.PC + 1 }
+            PC = state.PC + 1
+        }
     | Bst operand ->
         { state with
             B = ((getOperandValue state operand) % 8)
-            PC = state.PC + 1 }
+            PC = state.PC + 1
+        }
     | Jnz operand ->
         { state with
             PC =
                 (if state.A = 0 then
                      state.PC + 1
                  else
-                     ((getOperandValue state operand) % 2)) }
+                     ((getOperandValue state operand) % 2))
+        }
     | Bxc _ ->
         { state with
             B = state.B ^^^ state.C
-            PC = state.PC + 1 }
+            PC = state.PC + 1
+        }
     | Out operand ->
         { state with
             PC = state.PC + 1
             Out =
-                Array.append state.Out [| (getOperandValue state operand) % 8 |] }
+                Array.append state.Out [| (getOperandValue state operand) % 8 |]
+        }
     | Bdv operand ->
         { state with
             B = (state.A / (pown 2 (getOperandValue state operand)))
-            PC = state.PC + 1 }
+            PC = state.PC + 1
+        }
     | Cdv operand ->
         { state with
             C = (state.A / (pown 2 (getOperandValue state operand)))
-            PC = state.PC + 1 }
+            PC = state.PC + 1
+        }
 
 let rec executeProgram (state: ProgramState) (instructions: Opcode[]) =
     if state.PC >= instructions.Length then
@@ -113,11 +123,13 @@ let initialState =
     |> String.split "\n"
     |> Array.map (String.split ": " >> (fun a -> a[1]) >> int)
     |> (fun [| a; b; c |] ->
-        { A = a
-          B = b
-          C = c
-          PC = 0
-          Out = [||] })
+        {
+            A = a
+            B = b
+            C = c
+            PC = 0
+            Out = [||]
+        })
 
 let program =
     programText

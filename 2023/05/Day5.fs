@@ -2,8 +2,10 @@
 module AdventOfCode.Solutions.Y2023.D05
 
 type Range =
-    { Destination: uint64 * uint64
-      Source: uint64 * uint64 }
+    {
+        Destination: uint64 * uint64
+        Source: uint64 * uint64
+    }
 
 let inputData = System.IO.File.ReadAllText("input.txt").Split "\n\n"
 
@@ -18,8 +20,10 @@ let rangeGroups =
         |> Array.map (fun line ->
             let elements = line.Split " " |> Array.map uint64
 
-            { Destination = elements[0], elements[0] + elements[2] - 1UL
-              Source = elements[1], elements[1] + elements[2] - 1UL }))
+            {
+                Destination = elements[0], elements[0] + elements[2] - 1UL
+                Source = elements[1], elements[1] + elements[2] - 1UL
+            }))
 
 let solve () =
     let partA =

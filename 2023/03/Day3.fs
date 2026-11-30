@@ -4,9 +4,11 @@ open System
 open System.Text.RegularExpressions
 
 type PossiblePartNumber =
-    { PartNumber: int
-      AdjacencyBoxStart: int * int
-      AdjacencyBoxEnd: int * int }
+    {
+        PartNumber: int
+        AdjacencyBoxStart: int * int
+        AdjacencyBoxEnd: int * int
+    }
 
 let partNumberRegex = Regex(@"(\d+)")
 
@@ -21,12 +23,17 @@ let possiblePartNumbers =
         |> partNumberRegex.Matches
         |> Seq.filter _.Success
         |> Seq.map (fun partMatch ->
-            { PartNumber = int partMatch.Value
-              AdjacencyBoxStart =
-                Math.Max(partMatch.Index - 1, 0), Math.Max(y - 1, 0)
-              AdjacencyBoxEnd =
-                Math.Min(partMatch.Index + partMatch.Length, gridWidth - 1),
-                Math.Min(y + 1, gridHeight - 1) })
+            {
+                PartNumber = int partMatch.Value
+                AdjacencyBoxStart =
+                    Math.Max(partMatch.Index - 1, 0), Math.Max(y - 1, 0)
+                AdjacencyBoxEnd =
+                    Math.Min(
+                        partMatch.Index + partMatch.Length,
+                        gridWidth - 1
+                    ),
+                    Math.Min(y + 1, gridHeight - 1)
+            })
         |> Seq.toArray)
     |> Array.concat
 
@@ -37,9 +44,11 @@ let partNumbers =
         let boxEndX, boxEndY = partNumber.AdjacencyBoxEnd
 
         let box =
-            [ for y in boxStartY..boxEndY do
-                  for x in boxStartX..boxEndX do
-                      yield inputData[y].[x] ]
+            [
+                for y in boxStartY..boxEndY do
+                    for x in boxStartX..boxEndX do
+                        yield inputData[y].[x]
+            ]
             |> List.toArray
 
         box

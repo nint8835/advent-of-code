@@ -58,10 +58,12 @@ let diagonalUpOccurrences =
         "XMAS"
 
 let partA =
-    [| horizontalOccurrences
-       verticalOccurrences
-       diagonalDownOccurrences
-       diagonalUpOccurrences |]
+    [|
+        horizontalOccurrences
+        verticalOccurrences
+        diagonalDownOccurrences
+        diagonalUpOccurrences
+    |]
     |> Array.sumBy Array.length
 
 let downRightMas =

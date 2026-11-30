@@ -1,9 +1,11 @@
 module AdventOfCode.Solutions.Y2023.D04
 
 type Card =
-    { CardNumber: int
-      Count: int
-      MatchCount: int }
+    {
+        CardNumber: int
+        Count: int
+        MatchCount: int
+    }
 
 let inputData =
     System.IO.File.ReadAllText("input.txt").Split "\n"
@@ -26,9 +28,11 @@ let inputData =
             |> Set.toArray
             |> _.Length
 
-        { CardNumber = cardNumber
-          Count = 1
-          MatchCount = matchCount })
+        {
+            CardNumber = cardNumber
+            Count = 1
+            MatchCount = matchCount
+        })
 
 let partA =
     inputData
@@ -57,7 +61,8 @@ let rec processPartB (currentIndex: int) (cards: Card array) : Card array =
                     Array.updateAt
                         index
                         { existingCard with
-                            Count = existingCard.Count + currentCard.Count }
+                            Count = existingCard.Count + currentCard.Count
+                        }
                         acc)
                 cards
 

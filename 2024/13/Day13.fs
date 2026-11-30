@@ -10,9 +10,11 @@ open AdventOfCode.Solutions.Utils
 let coordinateRegex = Regex(@"[+=](\d+)")
 
 type Machine =
-    { A: float * float
-      B: float * float
-      Prize: float * float }
+    {
+        A: float * float
+        B: float * float
+        Prize: float * float
+    }
 
 let solveSystem
     ((aX, aY): float * float)

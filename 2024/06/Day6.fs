@@ -36,8 +36,10 @@ let getMoveOffset (direction: GuardDirection) : int * int =
     | Right -> (1, 0)
 
 type SearchResult =
-    { SeenPositions: Set<(int * int) * GuardDirection>
-      IsLoop: bool }
+    {
+        SeenPositions: Set<(int * int) * GuardDirection>
+        IsLoop: bool
+    }
 
 [<TailCall>]
 let rec performSearch
@@ -55,11 +57,15 @@ let rec performSearch
     else if
         (newX < 0 || newX >= gridWidth) || (newY < 0 || newY >= gridHeight)
     then
-        { SeenPositions = seenPositions
-          IsLoop = false }
+        {
+            SeenPositions = seenPositions
+            IsLoop = false
+        }
     else if seenPositions.Contains(newPosition, direction) then
-        { SeenPositions = seenPositions
-          IsLoop = true }
+        {
+            SeenPositions = seenPositions
+            IsLoop = true
+        }
     else
         performSearch
             obstacles

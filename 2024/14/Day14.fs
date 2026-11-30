@@ -5,8 +5,10 @@ open AdventOfCode.Solutions.Utils
 open SkiaSharp
 
 type Robot =
-    { Position: int * int
-      Velocity: int * int }
+    {
+        Position: int * int
+        Velocity: int * int
+    }
 
 [<Literal>]
 // let areaWidth = 11
@@ -32,14 +34,17 @@ let inputData =
                 |> Array.toTuple2)
             |> Array.toTuple2
 
-        { Position = position
-          Velocity = velocity })
+        {
+            Position = position
+            Velocity = velocity
+        })
 
 let tick (robot: Robot) : Robot =
     { robot with
         Position =
             ((fst robot.Position + fst robot.Velocity) %! areaWidth,
-             (snd robot.Position + snd robot.Velocity) %! areaHeight) }
+             (snd robot.Position + snd robot.Velocity) %! areaHeight)
+    }
 
 let quadrant (robot: Robot) : Option<int> =
     match robot.Position with

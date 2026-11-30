@@ -30,10 +30,14 @@ let rec callBingo
             |> Array.map (fun index ->
                 ((card.[index, *]
                   |> Array.filter (fun item -> item = -1)
-                  |> Array.length = 5)
+                  |> Array.length
+                    =
+                    5)
                  || (card.[*, index]
                      |> Array.filter (fun item -> item = -1)
-                     |> Array.length = 5)))
+                     |> Array.length
+                         =
+                         5)))
             |> Array.contains true)
         |> Array.sortBy (fun card ->
             card

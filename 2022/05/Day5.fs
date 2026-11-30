@@ -6,9 +6,11 @@ open AdventOfCode.Solutions.Utils
 let inputData = File.ReadAllText "input.txt" |> String.split "\n\n"
 
 type Instruction =
-    { count: int
-      from_col: int
-      to_col: int }
+    {
+        count: int
+        from_col: int
+        to_col: int
+    }
 
 let applyMovement
     (reverse: bool)
@@ -22,9 +24,11 @@ let applyMovement
     |> Array.updateAt
         (instruction.to_col - 1)
         (Array.concat
-            [| grid[instruction.from_col - 1].[0 .. instruction.count - 1]
-               |> (if reverse then Array.rev else id)
-               grid[instruction.to_col - 1] |])
+            [|
+                grid[instruction.from_col - 1].[0 .. instruction.count - 1]
+                |> (if reverse then Array.rev else id)
+                grid[instruction.to_col - 1]
+            |])
 
 let getTopString
     (reverse: bool)
@@ -57,9 +61,11 @@ let instructions =
     inputData[1].Split "\n"
     |> Array.map (String.split " ")
     |> Array.map (fun instruction ->
-        { count = int instruction[1]
-          from_col = int instruction[3]
-          to_col = int instruction[5] })
+        {
+            count = int instruction[1]
+            from_col = int instruction[3]
+            to_col = int instruction[5]
+        })
 
 let solve () =
     getTopString true instructions grid |> printfn "%s"
