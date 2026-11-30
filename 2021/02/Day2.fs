@@ -10,7 +10,7 @@ let inputData =
     File.ReadAllText "input.txt"
     |> String.split "\n"
     |> Array.map (String.split " ")
-    |> Array.map (fun item -> (item.[0], int item.[1]))
+    |> Array.map (fun item -> item.[0], int item.[1])
 
 let getFinalPosition useAim (inputData: (string * int)[]) : Position =
     inputData

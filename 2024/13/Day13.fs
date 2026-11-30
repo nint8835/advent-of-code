@@ -7,7 +7,7 @@ open AdventOfCode.Solutions.Utils
 // TODO: Address warning
 #nowarn "FS0025"
 
-let coordinateRegex = Regex(@"[+=](\d+)")
+let coordinateRegex = Regex @"[+=](\d+)"
 
 type Machine =
     {
@@ -21,8 +21,8 @@ let solveSystem
     ((bX, bY): float * float)
     ((pX, pY): float * float)
     : float * float =
-    ((pX * bY - pY * bX) / (aX * bY - aY * bX),
-     (aX * pY - aY * pX) / (aX * bY - aY * bX))
+    (pX * bY - pY * bX) / (aX * bY - aY * bX),
+    (aX * pY - aY * pX) / (aX * bY - aY * bX)
 
 let isInteger (v: float) : bool = abs (v - floor v) < 1e-10
 
@@ -37,8 +37,8 @@ let inputData =
             |> Array.map (fun line ->
                 let matches = coordinateRegex.Matches line
 
-                (float matches[0].Groups.[1].Value,
-                 float matches[1].Groups.[1].Value))
+                float matches[0].Groups.[1].Value,
+                float matches[1].Groups.[1].Value)
 
         { A = a; B = b; Prize = prize })
 

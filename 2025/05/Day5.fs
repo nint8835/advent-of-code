@@ -19,8 +19,8 @@ let availableIngredients = ingredientLines |> Array.map int64
 let solve () =
     availableIngredients
     |> Array.filter (fun v ->
-        (freshIngredients
-         |> Array.exists (fun (min, max) -> min <= v && max >= v)))
+        freshIngredients
+        |> Array.exists (fun (min, max) -> min <= v && max >= v))
     |> Array.length
     |> printfn "%d"
 

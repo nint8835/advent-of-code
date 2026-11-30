@@ -4,9 +4,8 @@ open System.IO
 open System.Text.RegularExpressions
 
 let instructionRegex =
-    Regex(
+    Regex
         @"((?'instruction'mul)\((?'a'\d+),(?'b'\d+)\)|(?'instruction'do)\(\)|(?'instruction'don't)\(\))"
-    )
 
 let (|Do|Dont|Mul|) (matchVal: Match) =
     match matchVal.Groups["instruction"].Value with
@@ -31,10 +30,10 @@ let partB =
     |> Seq.fold
         (fun (sum, enabled) matchVal ->
             match matchVal with
-            | Do -> (sum, true)
-            | Dont -> (sum, false)
-            | Mul(a, b) when enabled -> (sum + a * b, enabled)
-            | _ -> (sum, enabled))
+            | Do -> sum, true
+            | Dont -> sum, false
+            | Mul(a, b) when enabled -> sum + a * b, enabled
+            | _ -> sum, enabled)
         (0, true)
     |> fst
 

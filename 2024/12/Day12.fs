@@ -1,7 +1,6 @@
 module AdventOfCode.Solutions.Y2024.D12
 
 open System.IO
-open AdventOfCode.Solutions.Utils
 
 let inputData =
     File.ReadAllLines "input.txt"
@@ -35,8 +34,8 @@ let rec discoverPlotSize
             let (x, y) = target
             let targetValue = inputData.[y, x]
 
-            let samePlants, differentPlants =
-                [| (x - 1, y); (x + 1, y); (x, y - 1); (x, y + 1) |]
+            let samePlants, _ =
+                [| x - 1, y; x + 1, y; x, y - 1; x, y + 1 |]
                 |> Array.filter (fun (x, y) ->
                     x >= 0 && x < inputWidth && y >= 0 && y < inputHeight)
                 |> Array.partition (fun (x, y) ->
@@ -57,10 +56,10 @@ let countCorners (plot: Plot) : int =
         |> Set.toArray
         |> Array.map (fun (x, y) ->
             [|
-                [| (x - 1, y); (x, y - 1) |]
-                [| (x, y - 1); (x + 1, y) |]
-                [| (x - 1, y); (x, y + 1) |]
-                [| (x, y + 1); (x + 1, y) |]
+                [| x - 1, y; x, y - 1 |]
+                [| x, y - 1; x + 1, y |]
+                [| x - 1, y; x, y + 1 |]
+                [| x, y + 1; x + 1, y |]
             |]
             |> Array.filter (fun coords ->
                 coords
@@ -74,15 +73,15 @@ let countCorners (plot: Plot) : int =
         |> Set.toArray
         |> Array.map (fun (x, y) ->
             [|
-                ([| (x - 1, y); (x, y - 1) |], (x - 1, y - 1))
-                ([| (x, y - 1); (x + 1, y) |], (x + 1, y - 1))
-                ([| (x - 1, y); (x, y + 1) |], (x - 1, y + 1))
-                ([| (x, y + 1); (x + 1, y) |], (x + 1, y + 1))
+                [| x - 1, y; x, y - 1 |], (x - 1, y - 1)
+                [| x, y - 1; x + 1, y |], (x + 1, y - 1)
+                [| x - 1, y; x, y + 1 |], (x - 1, y + 1)
+                [| x, y + 1; x + 1, y |], (x + 1, y + 1)
             |]
             |> Array.filter (fun (coords, diag) ->
                 coords
                 |> Array.forall (fun coord ->
-                    (plot.Coordinates |> Set.contains coord))
+                    plot.Coordinates |> Set.contains coord)
                 && not (plot.Coordinates |> Set.contains diag))
             |> Array.length)
         |> Array.sum
@@ -99,7 +98,7 @@ let plots =
             if seenPoints |> Set.contains target then
                 seenPoints, plots
             else
-                let (newSeenPoints, plotSize) =
+                let newSeenPoints, plotSize =
                     discoverPlotSize
                         [| target |]
                         seenPoints

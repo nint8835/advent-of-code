@@ -32,7 +32,7 @@ let partBNumbers =
     |> Array.transpose
     |> Array.map (fun arr ->
         arr[..^1] |> Array.filter (String.IsNullOrWhiteSpace >> not))
-    |> Array.splitBy (Array.isEmpty)
+    |> Array.splitBy Array.isEmpty
     |> Array.map (Array.map (String.concat "" >> int64))
 
 let evaluateNumbers (numberArray: int64[][]) : int64 =

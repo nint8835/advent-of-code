@@ -10,7 +10,7 @@ let rules =
     ruleLines
     |> String.split "\n"
     |> Array.map (String.split "|" >> Array.map int >> Array.toTuple2)
-    |> Array.map (fun (a, b) -> [| ((a, b), -1); ((b, a), 1) |])
+    |> Array.map (fun (a, b) -> [| (a, b), -1; (b, a), 1 |])
     |> Array.concat
     |> Map.ofArray
 
@@ -22,10 +22,10 @@ let updates =
 let originallySorted, originallyUnsorted =
     updates
     |> Array.map (fun update ->
-        (update,
-         update
-         |> Array.sortWith (fun a b ->
-             rules |> Map.tryFind (a, b) |> Option.defaultValue 0)))
+        update,
+        update
+        |> Array.sortWith (fun a b ->
+            rules |> Map.tryFind (a, b) |> Option.defaultValue 0))
     |> Array.partition (fun (original, sorted) -> original = sorted)
 
 let solve () : unit =

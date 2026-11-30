@@ -7,7 +7,7 @@ let inputData = File.ReadAllText "input.txt"
 let findMarker (size: int) (input: string) : int =
     input
     |> Seq.windowed size
-    |> Seq.map (fun window -> (window |> Set.ofArray |> Set.count))
+    |> Seq.map (fun window -> window |> Set.ofArray |> Set.count)
     |> Seq.findIndex ((=) size)
     |> (+) size
 

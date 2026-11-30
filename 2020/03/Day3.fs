@@ -41,7 +41,7 @@ let rec walkSlope
 let solve () =
     walkSlope 0 0 0 3 1 |> printfn "%d"
 
-    [| (1, 1); (3, 1); (5, 1); (7, 1); (1, 2) |]
+    [| 1, 1; 3, 1; 5, 1; 7, 1; 1, 2 |]
     |> Array.map (fun offset -> offset ||> walkSlope 0 0 0)
     |> Array.map int64
     |> Array.reduce (*)

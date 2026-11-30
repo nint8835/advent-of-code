@@ -9,14 +9,14 @@ let partAInput =
         |> Array.filter ((<>) "")
         |> Array.skip 1
         |> Array.map uint64)
-    |> (fun arrays -> Array.zip arrays[0] arrays[1])
+    |> fun arrays -> Array.zip arrays[0] arrays[1]
 
 let partBInput =
     System.IO.File.ReadAllText("input.txt").Split "\n"
     |> Array.map (fun line ->
         line |> Seq.filter Char.IsDigit |> Seq.map string |> Seq.reduce (+))
     |> Array.map uint64
-    |> (fun numbers -> numbers[0], numbers[1])
+    |> fun numbers -> numbers[0], numbers[1]
 
 let calculatePossibleWinningMethods (time, distance) =
     seq { 0UL .. time }

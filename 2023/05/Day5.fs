@@ -35,14 +35,14 @@ let solve () =
                     let targetRange =
                         rangeGroup
                         |> Array.tryFind (fun range ->
-                            (fst range.Source) <= value
-                            && value <= (snd range.Source))
+                            fst range.Source <= value
+                            && value <= snd range.Source)
 
                     match targetRange with
                     | None -> value
                     | Some targetRange ->
-                        value - (fst targetRange.Source)
-                        + (fst targetRange.Destination))
+                        value - fst targetRange.Source
+                        + fst targetRange.Destination)
                 seed)
         |> Array.min
 

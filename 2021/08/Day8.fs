@@ -44,24 +44,24 @@ let determineRemainingDigits
     allVals
     |> Array.map Set
     |> Array.map (fun value ->
-        (value,
-         [| one; four; seven; eight |]
-         |> Array.map (getIntersectionCount value)
-         |> Array.map string
-         |> String.concat ""
-         |> int))
+        value,
+        [| one; four; seven; eight |]
+        |> Array.map (getIntersectionCount value)
+        |> Array.map string
+        |> String.concat ""
+        |> int)
     |> Array.map (fun (charSet, intersections) ->
         match intersections with
-        | 2222 -> (charSet, 1)
-        | 1225 -> (charSet, 2)
-        | 2335 -> (charSet, 3)
-        | 2424 -> (charSet, 4)
-        | 1325 -> (charSet, 5)
-        | 1326 -> (charSet, 6)
-        | 2233 -> (charSet, 7)
-        | 2437 -> (charSet, 8)
-        | 2436 -> (charSet, 9)
-        | 2336 -> (charSet, 0)
+        | 2222 -> charSet, 1
+        | 1225 -> charSet, 2
+        | 2335 -> charSet, 3
+        | 2424 -> charSet, 4
+        | 1325 -> charSet, 5
+        | 1326 -> charSet, 6
+        | 2233 -> charSet, 7
+        | 2437 -> charSet, 8
+        | 2436 -> charSet, 9
+        | 2336 -> charSet, 0
         | _ ->
             failwithf
                 $"Unexpected intersection number %d{intersections} for charset %A{charSet}")
@@ -73,9 +73,7 @@ let calculateDigitValues (row: string[][]) : (int * int) =
     let outputValues = row.[1] |> Array.map Set
 
     let definiteDigitOutputCount =
-        outputValues
-        |> Array.filter (definiteDigits.ContainsKey)
-        |> Array.length
+        outputValues |> Array.filter definiteDigits.ContainsKey |> Array.length
 
     let digitValues = determineRemainingDigits definiteDigits (Array.concat row)
 
@@ -86,7 +84,7 @@ let calculateDigitValues (row: string[][]) : (int * int) =
         |> String.concat ""
         |> int
 
-    (definiteDigitOutputCount, outputNumber)
+    definiteDigitOutputCount, outputNumber
 
 let solve () =
     let inputResults = inputData |> Array.map calculateDigitValues

@@ -31,7 +31,7 @@ let inputData =
                         acc
                         |> Map.change colour (function
                             | Some currentCount -> Some(currentCount + count)
-                            | None -> Some(count)))
+                            | None -> Some count))
                     (Map []))
             |> Array.fold
                 (fun acc subMap ->
@@ -42,7 +42,7 @@ let inputData =
                             |> Map.change colour (function
                                 | Some currentCount ->
                                     Some(Math.Max(count, currentCount))
-                                | None -> Some(count)))
+                                | None -> Some count))
                         acc)
 
                 (Map [])

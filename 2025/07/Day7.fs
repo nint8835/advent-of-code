@@ -23,7 +23,7 @@ let splitterRows =
 let timelinesToSet (timelines: int64[]) : Set<int> =
     timelines
     |> Array.indexed
-    |> Array.filter (snd >> ((<>) 0L))
+    |> Array.filter (snd >> (<>) 0L)
     |> Array.map fst
     |> Set.ofArray
 
@@ -43,8 +43,8 @@ let splitBeams
     : int * int64[] =
     let hitSplitters = timelines |> timelinesToSet |> Set.intersect splitterCols
 
-    (splitCount + Set.count hitSplitters,
-     hitSplitters |> Set.fold handleSplit timelines)
+    splitCount + Set.count hitSplitters,
+    hitSplitters |> Set.fold handleSplit timelines
 
 let solve () =
     let splitCount, timelineCounts =
@@ -52,8 +52,8 @@ let solve () =
         |> Array.fold
             splitBeams
             (0,
-             (Array.zeroCreate gridWidth
-              |> Array.updateAt (startPosition |> Set.minElement) 1L))
+             Array.zeroCreate gridWidth
+             |> Array.updateAt (startPosition |> Set.minElement) 1L)
 
     splitCount |> printfn "%d"
     timelineCounts |> Array.sum |> printfn "%d"

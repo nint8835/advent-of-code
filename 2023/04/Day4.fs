@@ -10,14 +10,14 @@ type Card =
 let inputData =
     System.IO.File.ReadAllText("input.txt").Split "\n"
     |> Array.map (fun line ->
-        let cardParts = (line.Split ":")
+        let cardParts = line.Split ":"
 
         let cardNumber =
             (((cardParts[0]).Split(" ") |> Array.filter ((<>) ""))[1]).Trim()
             |> int
 
         let matchCount =
-            (cardParts[1]).Split(" | ")
+            (cardParts[1]).Split " | "
             |> Array.map (fun (group: string) ->
                 group.Split " "
                 |> Array.map _.Trim()

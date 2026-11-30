@@ -17,7 +17,7 @@ let rec findBankMaxValue
     if batterySize = 0 then
         currentMaxValue
     else
-        let (maxValuePosition, maxValue) =
+        let maxValuePosition, maxValue =
             indexedBank
             |> Array.filter (fun (i, _) -> i <= bank.Length - batterySize)
             |> Array.maxBy snd

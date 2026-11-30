@@ -4,15 +4,15 @@ let inputData = System.IO.File.ReadAllText("input.txt").Split "\n"
 
 let textDigits =
     [|
-        ("one", "1")
-        ("two", "2")
-        ("three", "3")
-        ("four", "4")
-        ("five", "5")
-        ("six", "6")
-        ("seven", "7")
-        ("eight", "8")
-        ("nine", "9")
+        "one", "1"
+        "two", "2"
+        "three", "3"
+        "four", "4"
+        "five", "5"
+        "six", "6"
+        "seven", "7"
+        "eight", "8"
+        "nine", "9"
     |]
 
 type TargetString =
@@ -35,16 +35,16 @@ type DirectionFuncs =
 let directionFuncs =
     Map
         [
-            (LeftToRight,
-             {
-                 sorter = Array.sortBy
-                 indexer = _.IndexOf
-             })
-            (RightToLeft,
-             {
-                 sorter = Array.sortByDescending
-                 indexer = _.LastIndexOf
-             })
+            LeftToRight,
+            {
+                sorter = Array.sortBy
+                indexer = _.IndexOf
+            }
+            RightToLeft,
+            {
+                sorter = Array.sortByDescending
+                indexer = _.LastIndexOf
+            }
         ]
 
 let rec replaceStringDigits (direction: Direction) (str: string) =
@@ -54,7 +54,7 @@ let rec replaceStringDigits (direction: Direction) (str: string) =
             {
                 text = text
                 digit = digit
-                index = (directionFuncs[direction].indexer str text)
+                index = directionFuncs[direction].indexer str text
             })
         |> Array.filter (fun target -> target.index <> -1)
         |> directionFuncs[direction].sorter _.index

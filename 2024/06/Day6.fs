@@ -30,10 +30,10 @@ let rotateGuard (direction: GuardDirection) : GuardDirection =
 
 let getMoveOffset (direction: GuardDirection) : int * int =
     match direction with
-    | Up -> (0, -1)
-    | Down -> (0, 1)
-    | Left -> (-1, 0)
-    | Right -> (1, 0)
+    | Up -> 0, -1
+    | Down -> 0, 1
+    | Left -> -1, 0
+    | Right -> 1, 0
 
 type SearchResult =
     {
@@ -54,9 +54,7 @@ let rec performSearch
 
     if obstacles |> Set.contains newPosition then
         performSearch obstacles position (rotateGuard direction) seenPositions
-    else if
-        (newX < 0 || newX >= gridWidth) || (newY < 0 || newY >= gridHeight)
-    then
+    else if newX < 0 || newX >= gridWidth || newY < 0 || newY >= gridHeight then
         {
             SeenPositions = seenPositions
             IsLoop = false

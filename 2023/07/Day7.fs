@@ -25,12 +25,12 @@ let calculateCardSortKey
     =
     let cardRanks = cards |> Seq.map orderString.IndexOf |> Seq.toArray
 
-    (handType,
-     cardRanks[0],
-     cardRanks[1],
-     cardRanks[2],
-     cardRanks[3],
-     cardRanks[4])
+    handType,
+    cardRanks[0],
+    cardRanks[1],
+    cardRanks[2],
+    cardRanks[3],
+    cardRanks[4]
 
 let rec getHandType (useJokers: bool) (cards: string) =
     let cardCounts =

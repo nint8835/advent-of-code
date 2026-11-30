@@ -65,26 +65,26 @@ let executeInstruction
     match instruction with
     | Adv operand ->
         { state with
-            A = (state.A / (pown 2 (getOperandValue state operand)))
+            A = state.A / pown 2 (getOperandValue state operand)
             PC = state.PC + 1
         }
     | Bxl operand ->
         { state with
-            B = (state.B ^^^ (getOperandValue state operand))
+            B = state.B ^^^ getOperandValue state operand
             PC = state.PC + 1
         }
     | Bst operand ->
         { state with
-            B = ((getOperandValue state operand) % 8)
+            B = getOperandValue state operand % 8
             PC = state.PC + 1
         }
     | Jnz operand ->
         { state with
             PC =
-                (if state.A = 0 then
-                     state.PC + 1
-                 else
-                     ((getOperandValue state operand) % 2))
+                if state.A = 0 then
+                    state.PC + 1
+                else
+                    getOperandValue state operand % 2
         }
     | Bxc _ ->
         { state with
@@ -94,17 +94,16 @@ let executeInstruction
     | Out operand ->
         { state with
             PC = state.PC + 1
-            Out =
-                Array.append state.Out [| (getOperandValue state operand) % 8 |]
+            Out = Array.append state.Out [| getOperandValue state operand % 8 |]
         }
     | Bdv operand ->
         { state with
-            B = (state.A / (pown 2 (getOperandValue state operand)))
+            B = state.A / pown 2 (getOperandValue state operand)
             PC = state.PC + 1
         }
     | Cdv operand ->
         { state with
-            C = (state.A / (pown 2 (getOperandValue state operand)))
+            C = state.A / pown 2 (getOperandValue state operand)
             PC = state.PC + 1
         }
 
@@ -122,14 +121,14 @@ let initialState =
     registerText
     |> String.split "\n"
     |> Array.map (String.split ": " >> (fun a -> a[1]) >> int)
-    |> (fun [| a; b; c |] ->
+    |> fun [| a; b; c |] ->
         {
             A = a
             B = b
             C = c
             PC = 0
             Out = [||]
-        })
+        }
 
 let program =
     programText

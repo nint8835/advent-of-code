@@ -23,8 +23,8 @@ let getFuelCost
     let difference = Math.Abs(endPosition - startPosition)
 
     match costMode with
-    | CostMode.Linear -> difference
-    | CostMode.Parabolic -> (difference * (difference + 1)) / 2
+    | Linear -> difference
+    | Parabolic -> difference * (difference + 1) / 2
 
 /// Calculate the total cost to get a list of positions to a target position.
 let calculateTotalCost
@@ -55,9 +55,9 @@ let calculateCheapestPosition
     |> Array.minBy (fun position -> position.cost)
 
 let solve () =
-    let partA = inputData |> calculateCheapestPosition CostMode.Linear
+    let partA = inputData |> calculateCheapestPosition Linear
 
-    let partB = inputData |> calculateCheapestPosition CostMode.Parabolic
+    let partB = inputData |> calculateCheapestPosition Parabolic
 
     printfn $"%A{partA}"
     printfn $"%A{partB}"

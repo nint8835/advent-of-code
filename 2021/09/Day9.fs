@@ -7,8 +7,8 @@ let inputData =
         line |> Seq.toArray |> Array.map string |> Array.map int)
     |> array2D
 
-let width = (inputData.GetLength 1) - 1
-let height = (inputData.GetLength 0) - 1
+let width = inputData.GetLength 1 - 1
+let height = inputData.GetLength 0 - 1
 
 let calculateLowPointsSum (grid: int[,]) : int =
     let mutable lowPointsSum = 0

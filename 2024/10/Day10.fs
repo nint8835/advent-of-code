@@ -16,12 +16,12 @@ let rec findPeaks ((x, y): int * int) : Set<int * int> * int =
     if currentValue = 9 then
         Set.singleton (x, y), 1
     else
-        [| (0, -1); (0, 1); (-1, 0); (1, 0) |]
-        |> Array.map (fun (dx, dy) -> (x + dx, y + dy))
+        [| 0, -1; 0, 1; -1, 0; 1, 0 |]
+        |> Array.map (fun (dx, dy) -> x + dx, y + dy)
         |> Array.filter (fun (nx, ny) ->
             nx >= 0 && nx < inputWidth && ny >= 0 && ny < inputHeight)
-        |> Array.map (fun (nx, ny) -> ((nx, ny), inputData.[ny, nx]))
-        |> Array.filter (fun (_, v) -> (v - currentValue) = 1)
+        |> Array.map (fun (nx, ny) -> (nx, ny), inputData.[ny, nx])
+        |> Array.filter (fun (_, v) -> v - currentValue = 1)
         |> Array.map fst
         |> Array.map findPeaks
         |> Array.fold

@@ -10,7 +10,7 @@ type PossiblePartNumber =
         AdjacencyBoxEnd: int * int
     }
 
-let partNumberRegex = Regex(@"(\d+)")
+let partNumberRegex = Regex @"(\d+)"
 
 let inputData = System.IO.File.ReadAllText("input.txt").Split "\n"
 

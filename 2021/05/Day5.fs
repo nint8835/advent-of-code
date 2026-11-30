@@ -52,8 +52,8 @@ let rec calculateHits
 
             [| 0..maxOffset |]
             |> Array.iter (fun (offset: int) ->
-                let newX = startX + (xDirection * offset)
-                let newY = startY + (yDirection * offset)
+                let newX = startX + xDirection * offset
+                let newY = startY + yDirection * offset
                 hits.[newX, newY] <- hits.[newX, newY] + 1)
         else
             printfn "Ignore"

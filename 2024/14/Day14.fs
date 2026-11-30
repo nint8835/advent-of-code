@@ -42,8 +42,8 @@ let inputData =
 let tick (robot: Robot) : Robot =
     { robot with
         Position =
-            ((fst robot.Position + fst robot.Velocity) %! areaWidth,
-             (snd robot.Position + snd robot.Velocity) %! areaHeight)
+            (fst robot.Position + fst robot.Velocity) %! areaWidth,
+            (snd robot.Position + snd robot.Velocity) %! areaHeight
     }
 
 let quadrant (robot: Robot) : Option<int> =
@@ -85,7 +85,7 @@ let solve () : unit =
                 )
 
             let canvas = surface.Canvas
-            canvas.DrawColor(SKColors.White)
+            canvas.DrawColor SKColors.White
 
             robots
             |> Array.map _.Position

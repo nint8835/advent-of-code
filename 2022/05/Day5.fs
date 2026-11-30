@@ -26,7 +26,7 @@ let applyMovement
         (Array.concat
             [|
                 grid[instruction.from_col - 1].[0 .. instruction.count - 1]
-                |> (if reverse then Array.rev else id)
+                |> if reverse then Array.rev else id
                 grid[instruction.to_col - 1]
             |])
 

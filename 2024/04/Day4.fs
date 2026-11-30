@@ -25,7 +25,7 @@ let checkRange
                 |> (rangeSelector x y ||> Array2D.range)
                 |> String.concat ""
 
-            (value = requiredStr) || (value = (String.reverse requiredStr)))
+            value = requiredStr || value = String.reverse requiredStr)
         |> Array.map (fun y -> (x, y)))
     |> Array.concat
 
@@ -33,28 +33,28 @@ let horizontalOccurrences =
     checkRange
         [| 0 .. inputWidth - 4 |]
         [| 0 .. inputHeight - 1 |]
-        (fun x y -> ((x, y), (x + 3, y)))
+        (fun x y -> (x, y), (x + 3, y))
         "XMAS"
 
 let verticalOccurrences =
     checkRange
         [| 0 .. inputWidth - 1 |]
         [| 0 .. inputHeight - 4 |]
-        (fun x y -> ((x, y), (x, y + 3)))
+        (fun x y -> (x, y), (x, y + 3))
         "XMAS"
 
 let diagonalDownOccurrences =
     checkRange
         [| 0 .. inputWidth - 4 |]
         [| 0 .. inputHeight - 4 |]
-        (fun x y -> ((x, y), (x + 3, y + 3)))
+        (fun x y -> (x, y), (x + 3, y + 3))
         "XMAS"
 
 let diagonalUpOccurrences =
     checkRange
         [| 0 .. inputWidth - 4 |]
         [| 3 .. inputHeight - 1 |]
-        (fun x y -> ((x, y), (x + 3, y - 3)))
+        (fun x y -> (x, y), (x + 3, y - 3))
         "XMAS"
 
 let partA =
@@ -70,7 +70,7 @@ let downRightMas =
     checkRange
         [| 0 .. inputWidth - 3 |]
         [| 0 .. inputHeight - 3 |]
-        (fun x y -> ((x, y), (x + 2, y + 2)))
+        (fun x y -> (x, y), (x + 2, y + 2))
         "MAS"
     |> Set.ofArray
 
@@ -78,7 +78,7 @@ let upRightMas =
     checkRange
         [| 0 .. inputWidth - 3 |]
         [| 0 .. inputHeight - 3 |]
-        (fun x y -> ((x, y + 2), (x + 2, y)))
+        (fun x y -> (x, y + 2), (x + 2, y))
         "MAS"
     |> Set.ofArray
 

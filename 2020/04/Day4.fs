@@ -19,13 +19,13 @@ let requiredFields =
 let fieldValidators: Map<string, Regex> =
     Map
         [
-            ("byr", Regex("^(19[2-9][0-9]|200[0-3])$"))
-            ("iyr", Regex("^(201[0-9]|2020)$"))
-            ("eyr", Regex("^(202[0-9]|2030)$"))
-            ("hgt", Regex("^(1[5-8][0-9]cm|19[0-3]cm|59in|7[0-6]in|6[0-9]in)$"))
-            ("hcl", Regex("^#[0-9a-f]{6}$"))
-            ("ecl", Regex("^(amb|blu|brn|gry|grn|hzl|oth)$"))
-            ("pid", Regex("^[0-9]{9}$"))
+            "byr", Regex("^(19[2-9][0-9]|200[0-3])$")
+            "iyr", Regex("^(201[0-9]|2020)$")
+            "eyr", Regex("^(202[0-9]|2030)$")
+            "hgt", Regex("^(1[5-8][0-9]cm|19[0-3]cm|59in|7[0-6]in|6[0-9]in)$")
+            "hcl", Regex("^#[0-9a-f]{6}$")
+            "ecl", Regex("^(amb|blu|brn|gry|grn|hzl|oth)$")
+            "pid", Regex("^[0-9]{9}$")
         ]
 
 let solve () =

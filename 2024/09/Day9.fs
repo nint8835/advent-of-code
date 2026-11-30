@@ -7,9 +7,9 @@ let inputText = File.ReadAllText "input.txt" |> Seq.map string
 
 let fileSizes =
     inputText
-    |> Seq.mapi (fun i d -> (i, d))
+    |> Seq.mapi (fun i d -> i, d)
     |> Seq.filter (fun (i, _) -> i % 2 = 0)
-    |> Seq.map (fun (i, d) -> (i / 2, int d))
+    |> Seq.map (fun (i, d) -> i / 2, int d)
     |> Map.ofSeq
 
 let inputData =
@@ -47,10 +47,10 @@ let moveBlocksPtB (input: int option[]) (target: int) : int option[] =
         |> Array.indexed
         |> Array.Parallel.filter (fun (_, v) -> v |> Option.isNone)
         |> Array.tryFind (fun (i, _) ->
-            (beforeTarget
-             |> Array.skip i
-             |> Array.takeWhile Option.isNone
-             |> Array.length)
+            beforeTarget
+            |> Array.skip i
+            |> Array.takeWhile Option.isNone
+            |> Array.length
             >= targetSize)
 
     match targetGap with
@@ -84,7 +84,7 @@ let partB =
     |> Array.fold moveBlocksPtB inputData
     |> Array.indexed
     |> Array.filter (fun (_, v) -> v |> Option.isSome)
-    |> Array.map (fun (i, v) -> (uint64 i, uint64 (v |> Option.get)))
+    |> Array.map (fun (i, v) -> uint64 i, uint64 (v |> Option.get))
     |> Array.map (fun (i, v) -> i * v)
     |> Array.sum
 

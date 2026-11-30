@@ -4,15 +4,15 @@ open System.Text.RegularExpressions
 
 // lcm implementation taken from https://gist.github.com/krishnabhargav/da6686e295638d000aab
 let rec gcd a b =
-    match (a, b) with
-    | (x, y) when x = y -> x
-    | (x, y) when x > y -> gcd (x - y) y
-    | (x, y) -> gcd x (y - x)
+    match a, b with
+    | x, y when x = y -> x
+    | x, y when x > y -> gcd (x - y) y
+    | x, y -> gcd x (y - x)
 
-let lcm a b = a * b / (gcd a b)
+let lcm a b = a * b / gcd a b
 
 let networkLineRegex =
-    Regex(@"^([A-Z0-9]{3}) = \(([A-Z0-9]{3}), ([A-Z0-9]{3})\)$")
+    Regex @"^([A-Z0-9]{3}) = \(([A-Z0-9]{3}), ([A-Z0-9]{3})\)$"
 
 let inputData = System.IO.File.ReadAllText("input.txt").Split "\n"
 
@@ -22,7 +22,7 @@ let network =
     inputData
     |> Array.skip 2
     |> Array.map (fun line ->
-        let matches = networkLineRegex.Match(line)
+        let matches = networkLineRegex.Match line
 
         matches.Groups[1].Value,
         matches.Groups[2].Value,

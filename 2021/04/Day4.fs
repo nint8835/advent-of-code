@@ -28,16 +28,16 @@ let rec callBingo
         |> Array.filter (fun card ->
             [| 0..4 |]
             |> Array.map (fun index ->
-                ((card.[index, *]
-                  |> Array.filter (fun item -> item = -1)
-                  |> Array.length
+                card.[index, *]
+                |> Array.filter (fun item -> item = -1)
+                |> Array.length
+                    =
+                    5
+                || card.[*, index]
+                   |> Array.filter (fun item -> item = -1)
+                   |> Array.length
                     =
                     5)
-                 || (card.[*, index]
-                     |> Array.filter (fun item -> item = -1)
-                     |> Array.length
-                         =
-                         5)))
             |> Array.contains true)
         |> Array.sortBy (fun card ->
             card
@@ -51,10 +51,10 @@ let rec callBingo
 
     if
         newWinner.Length > 0
-        && ((targettingLastWinner && winner.Length = cards.Length)
+        && (targettingLastWinner && winner.Length = cards.Length
             || not targettingLastWinner)
     then
-        (winner.[0], lastNumber)
+        winner.[0], lastNumber
     else
         match calls with
         | head :: tail ->

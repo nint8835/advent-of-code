@@ -6,9 +6,7 @@ let inputData =
 let getGammaOrEpsilon pred (input: char[][]) =
     [| 0 .. input.[0].Length - 1 |]
     |> Array.map (fun index ->
-        (input
-         |> Array.countBy (fun charArray -> charArray.[index])
-         |> pred snd))
+        input |> Array.countBy (fun charArray -> charArray.[index]) |> pred snd)
     |> Array.map fst
     |> Array.map string
     |> String.concat ""

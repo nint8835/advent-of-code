@@ -44,10 +44,10 @@ let rec valueError (line: Token list) : int option =
                         None
                     else
                         match bracket with
-                        | Round -> Some(3)
-                        | Square -> Some(57)
-                        | Curly -> Some(1197)
-                        | Angle -> Some(25137)
+                        | Round -> Some 3
+                        | Square -> Some 57
+                        | Curly -> Some 1197
+                        | Angle -> Some 25137
                 | n -> failwithf $"Unexpected token %A{n}")
         |> List.find Option.isSome
     with :? System.Collections.Generic.KeyNotFoundException ->

@@ -26,7 +26,7 @@ let solve () =
         (fun (curr, zeroCount) offset ->
             let simpleZeros = Math.Abs(offset / 100)
             let newOffset = offset % 100
-            let newVal = (curr + newOffset)
+            let newVal = curr + newOffset
             let clampedVal = newVal %! 100
             let isZeroZeroCount = if clampedVal = 0 then 1 else 0
 
