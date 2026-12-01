@@ -70,6 +70,7 @@
         <Compile Include="2025\05\Day5.fs"/>
         <Compile Include="2025\06\Day6.fs"/>
         <Compile Include="2025\07\Day7.fs"/>
+        <Compile Include="2026\01\Day1.fs"/>
     </ItemGroup>
 
     <ItemGroup>
