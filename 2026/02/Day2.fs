@@ -4,50 +4,35 @@ open System.IO
 
 let waypoints = "roygbv"
 
-let inputData = File.ReadAllText "input.txt"
+let inputData =
+    File.ReadAllText "input.txt"
+    |> Seq.map (fun waypoint -> waypoints |> Seq.findIndex ((=) waypoint))
+    |> Seq.toArray
 
-let waypointDistance (currentWaypoint: char) (nextWaypoint: char) =
-    let currentIndex = waypoints |> Seq.findIndex ((=) currentWaypoint)
-    let nextIndex = waypoints |> Seq.findIndex ((=) nextWaypoint)
+let waypointDistance (currentWaypoint: int) (nextWaypoint: int) =
+    let distance = nextWaypoint - currentWaypoint
 
-    if nextIndex = currentIndex then
-        waypoints |> String.length
-    elif nextIndex >= currentIndex then
-        nextIndex - currentIndex
-    else
-        (waypoints |> String.length) - (currentIndex - nextIndex)
-
-[<TailCall>]
-let rec evaluateProgram (distance: int) (waypointIndex: int) (input: string) =
-    if input |> String.length = 0 then
+    if distance > 0 then
         distance
     else
-        let nextWaypoint = input |> Seq.head
+        (waypoints |> String.length) + distance
 
-        let remainingInput =
-            input
-            |> Seq.skip 1
-            |> Seq.toArray
-            |> Array.map string
-            |> String.concat ""
+[<TailCall>]
+let rec evaluateProgram (distance: int) (waypointIndex: int) (input: int[]) =
+    if input |> Array.isEmpty then
+        distance
+    else
+        let nextWaypoint = input |> Array.head
+        let remainingInput = input |> Array.skip 1
 
-        let nextWaypointIndex = waypoints |> Seq.findIndex ((=) nextWaypoint)
-
-        let distanceIncrement =
-            waypointDistance waypoints.[waypointIndex] nextWaypoint
+        let distanceIncrement = waypointDistance waypointIndex nextWaypoint
 
         evaluateProgram
             (distance + distanceIncrement)
-            nextWaypointIndex
+            nextWaypoint
             remainingInput
 
 let solve () =
     inputData |> evaluateProgram 0 0 |> printfn "%d"
 
-    inputData
-    |> Seq.sortByDescending (waypointDistance waypoints.[0])
-    |> Seq.toArray
-    |> Array.map string
-    |> String.concat ""
-    |> evaluateProgram 0 0
-    |> printfn "%d"
+    inputData |> Array.sortDescending |> evaluateProgram 0 0 |> printfn "%d"
