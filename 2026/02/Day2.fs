@@ -15,7 +15,7 @@ let waypointDistance (currentWaypoint: int) (nextWaypoint: int) =
     if distance > 0 then
         distance
     else
-        (waypoints |> String.length) + distance
+        waypoints.Length + distance
 
 let evaluateProgram (input: int[]) : int =
     input
@@ -29,4 +29,7 @@ let evaluateProgram (input: int[]) : int =
 let solve () =
     inputData |> evaluateProgram |> printfn "%d"
 
-    inputData |> Array.sortDescending |> evaluateProgram |> printfn "%d"
+    inputData
+    |> Array.sortByDescending (waypointDistance 0)
+    |> evaluateProgram
+    |> printfn "%d"
