@@ -24,7 +24,7 @@ let tokenizeString (str: string) : Token list =
         | char -> failwithf $"Invalid token %c{char}")
     |> Seq.toList
 
-let rec valueError (line: Token list) : int option =
+let valueError (line: Token list) : int option =
     let mutable stack = []
 
     try
@@ -53,7 +53,7 @@ let rec valueError (line: Token list) : int option =
     with :? System.Collections.Generic.KeyNotFoundException ->
         None
 
-let rec valueAutocomplete (line: Token list) : int64 =
+let valueAutocomplete (line: Token list) : int64 =
     let mutable stack = []
 
     line

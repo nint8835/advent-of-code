@@ -298,7 +298,7 @@
     "suggestUseAutoProperty": { "enabled": false },
     "avoidTooShortNames": { "enabled": false },
     "asyncExceptionWithoutReturn": { "enabled": false },
-    "unneededRecKeyword": { "enabled": false },
+    "unneededRecKeyword": { "enabled": true },
     "indentation": {
         "enabled": false
     },
