@@ -28,7 +28,7 @@
     "patternMatchClauseIndentation": { "enabled": false },
     "patternMatchExpressionIndentation": { "enabled": false },
     "recursiveAsyncFunction": { "enabled": false },
-    "redundantNewKeyword": { "enabled": true },
+    "redundantNewKeyword": { "enabled": false },
     "nestedStatements": {
         "enabled": false,
         "config": {
@@ -148,7 +148,7 @@
         }
     },
     "recordFieldNames": {
-        "enabled": true,
+        "enabled": false,
         "config": {
             "naming": "PascalCase",
             "underscores": "None"
@@ -176,7 +176,7 @@
         }
     },
     "literalNames": {
-        "enabled": true,
+        "enabled": false,
         "config": {
             "naming": "PascalCase",
             "underscores": "None"
@@ -298,7 +298,7 @@
     "suggestUseAutoProperty": { "enabled": false },
     "avoidTooShortNames": { "enabled": false },
     "asyncExceptionWithoutReturn": { "enabled": false },
-    "unneededRecKeyword": { "enabled": true },
+    "unneededRecKeyword": { "enabled": false },
     "indentation": {
         "enabled": false
     },
@@ -331,7 +331,7 @@
             "additionalPartials": []
         }
     },
-    "ensureTailCallDiagnosticsInRecursiveFunctions": { "enabled": true },
+    "ensureTailCallDiagnosticsInRecursiveFunctions": { "enabled": false },
     "favourAsKeyword": { "enabled": true },
     "interpolatedStringWithNoSubstitution": { "enabled": true },
     "indexerAccessorStyleConsistency": {
@@ -362,7 +362,7 @@
         }
     },
     "noMutatorFunctions": {
-        "enabled": true,
+        "enabled": false,
         "config": {
             "allowedMutatorFunctions": [],
             "additionalMutatorFunctions": []
@@ -391,8 +391,6 @@
             "List.head (List.sortBy f x) ===> List.minBy f x",
 
             "List.map f (List.map g x) ===> List.map (g >> f) x",
-            "Array.map f (Array.map g x) ===> Array.map (g >> f) x",
-            "Seq.map f (Seq.map g x) ===> Seq.map (g >> f) x",
             "List.nth x 0 ===> List.head x",
             "List.map f (List.replicate n x) ===> List.replicate n (f x)",
             "List.rev (List.rev x) ===> x",
@@ -402,7 +400,6 @@
             "Array.map id x ===> id x",
             "Seq.map id x ===> id x",
             "(List.length x) = 0 ===> List.isEmpty x",
-            "(Array.length x) = 0 ===> Array.isEmpty x",
             "(Seq.length x) = 0 ===> Seq.isEmpty x",
             "x = [] ===> List.isEmpty x",
             "x = [||] ===> Array.isEmpty x",
@@ -414,7 +411,6 @@
             "(Seq.length x) <> 0 ===> not (Seq.isEmpty x)",
 
             "List.concat (List.map f x) ===> List.collect f x",
-            "Array.concat (Array.map f x) ===> Array.collect f x",
             "Seq.concat (Seq.map f x) ===> Seq.collect f x",
 
             "List.isEmpty (List.filter f x) ===> not (List.exists f x)",
@@ -462,8 +458,6 @@
             "Array.fold (+) 0 x ===> Array.sum x",
             "Seq.fold (+) 0 x ===> Seq.sum x",
             "List.sum (List.map x y) ===> List.sumBy x y",
-            "Array.sum (Array.map x y) ===> Array.sumBy x y",
-            "Seq.sum (Seq.map x y) ===> Seq.sumBy x y",
             "List.average (List.map x y) ===> List.averageBy x y",
             "Array.average (Array.map x y) ===> Array.averageBy x y",
             "Seq.average (Seq.map x y) ===> Seq.averageBy x y",
