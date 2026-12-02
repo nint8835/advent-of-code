@@ -10,10 +10,7 @@ let bingoCards =
     |> Array.chunkBySize 5
     |> Array.map (fun card ->
         card
-        |> Array.map (fun row ->
-            row.Split " "
-            |> Array.filter (fun word -> word <> "")
-            |> Array.map int))
+        |> Array.map (_.Split(" ") >> Array.filter ((<>) "") >> Array.map int))
     |> Array.map array2D
 
 let rec callBingo

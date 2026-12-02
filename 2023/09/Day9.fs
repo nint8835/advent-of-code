@@ -2,7 +2,7 @@ module AdventOfCode.Solutions.Y2023.D09
 
 let inputData =
     System.IO.File.ReadAllText("input.txt").Split "\n"
-    |> Array.map (fun line -> line.Split " " |> Array.map int)
+    |> Array.map (_.Split(" ") >> Array.map int)
 
 type ExtrapolationLocation =
     | Beginning

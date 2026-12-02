@@ -18,12 +18,13 @@ let inputData =
 
         let matchCount =
             (cardParts[1]).Split " | "
-            |> Array.map (fun (group: string) ->
-                group.Split " "
-                |> Array.map _.Trim()
-                |> Array.filter ((<>) "")
-                |> Array.map int
-                |> Set.ofArray)
+            |> Array.map (
+                _.Split(" ")
+                >> Array.map _.Trim()
+                >> Array.filter ((<>) "")
+                >> Array.map int
+                >> Set.ofArray
+            )
             |> Array.reduce Set.intersect
             |> Set.toArray
             |> _.Length

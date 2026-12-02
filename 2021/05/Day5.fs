@@ -6,9 +6,7 @@ let inputData = (System.IO.File.ReadAllText "input.txt").Split "\n"
 
 let getLineEnds (input: string[]) =
     input
-    |> Array.map (fun line ->
-        line.Split " -> "
-        |> Array.map (fun coordPair -> coordPair.Split "," |> Array.map int))
+    |> Array.map (_.Split(" -> ") >> Array.map (_.Split(",") >> Array.map int))
 
 type Axis =
     | X = 0

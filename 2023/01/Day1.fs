@@ -56,7 +56,7 @@ let rec replaceStringDigits (direction: Direction) (str: string) =
                 digit = digit
                 index = directionFuncs[direction].indexer str text
             })
-        |> Array.filter (fun target -> target.index <> -1)
+        |> Array.filter (_.index >> (<>) -1)
         |> directionFuncs[direction].sorter _.index
 
     if targets.Length = 0 then

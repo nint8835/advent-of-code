@@ -14,16 +14,17 @@ let seeds = ((inputData[0].Split ": ")[1]).Split " " |> Array.map uint64
 let rangeGroups =
     inputData
     |> Array.skip 1
-    |> Array.map (fun group ->
-        group.Split "\n"
-        |> Array.skip 1
-        |> Array.map (fun line ->
+    |> Array.map (
+        _.Split("\n")
+        >> Array.skip 1
+        >> Array.map (fun line ->
             let elements = line.Split " " |> Array.map uint64
 
             {
                 Destination = elements[0], elements[0] + elements[2] - 1UL
                 Source = elements[1], elements[1] + elements[2] - 1UL
-            }))
+            })
+    )
 
 let solve () =
     let partA =

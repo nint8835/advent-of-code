@@ -46,7 +46,7 @@ let gridLines = inputData |> Array.head |> String.split "\n"
 let stackCount =
     Array.last gridLines
     |> String.split " "
-    |> Array.filter (fun index -> index.Length <> 0)
+    |> Array.filter (_.Length >> (<>) 0)
     |> Array.map int
     |> Array.last
 
@@ -54,7 +54,7 @@ let grid: char[][] =
     [| 1..stackCount |]
     |> Array.map (fun columnNum ->
         gridLines[.. gridLines.Length - 2]
-        |> Array.map (fun line -> line[4 * (columnNum - 1) + 1])
+        |> Array.map _.Chars(4 * (columnNum - 1) + 1)
         |> Array.filter ((<>) ' '))
 
 let instructions =

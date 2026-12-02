@@ -2,10 +2,11 @@ module AdventOfCode.Solutions.Y2023.D07
 
 let inputData =
     System.IO.File.ReadAllText("input.txt").Split "\n"
-    |> Array.map (fun line ->
-        line.Split " "
-        |> Array.filter ((<>) "")
-        |> fun pair -> pair[0], int pair[1])
+    |> Array.map (
+        _.Split(" ")
+        >> Array.filter ((<>) "")
+        >> fun pair -> pair[0], int pair[1]
+    )
 
 let cardOrder = "AKQJT98765432"
 let partBCardOrder = "AKQT98765432J"

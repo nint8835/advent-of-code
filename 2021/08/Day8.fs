@@ -2,8 +2,7 @@ module AdventOfCode.Solutions.Y2021.D08
 
 let inputData =
     (System.IO.File.ReadAllText "input.txt").Split "\n"
-    |> Array.map (fun str ->
-        str.Split " | " |> Array.map (fun substr -> substr.Split " "))
+    |> Array.map (_.Split(" | ") >> Array.map _.Split(" "))
 
 let allGivenVals = Array.concat inputData |> Array.concat
 
@@ -26,7 +25,7 @@ let getDefiniteDigits (inputs: string[]) : DigitValues =
             | 7 -> Some(input, 8)
             | _ -> None)
     |> Array.filter Option.isSome
-    |> Array.map (fun option -> option.Value)
+    |> Array.map _.Value
     |> Map
 
 let determineRemainingDigits

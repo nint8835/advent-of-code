@@ -92,7 +92,7 @@ let solve () =
         inputData
         |> Array.map valueError
         |> Array.filter Option.isSome
-        |> Array.sumBy (fun opt -> opt.Value)
+        |> Array.sumBy _.Value
 
     let corrections =
         inputData

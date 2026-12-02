@@ -4,11 +4,12 @@ open System
 
 let partAInput =
     System.IO.File.ReadAllText("input.txt").Split "\n"
-    |> Array.map (fun line ->
-        line.Split " "
-        |> Array.filter ((<>) "")
-        |> Array.skip 1
-        |> Array.map uint64)
+    |> Array.map (
+        _.Split(" ")
+        >> Array.filter ((<>) "")
+        >> Array.skip 1
+        >> Array.map uint64
+    )
     |> fun arrays -> Array.zip arrays[0] arrays[1]
 
 let partBInput =

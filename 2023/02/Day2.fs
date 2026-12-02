@@ -14,8 +14,7 @@ let inputData =
             |> _.Groups
             |> Seq.skip 1
             |> Seq.toArray
-            |> Array.map (fun group ->
-                group.Captures |> Seq.toArray |> Array.map _.Value)
+            |> Array.map (_.Captures >> Seq.toArray >> Array.map _.Value)
 
         let game = int groups[0].[0]
 

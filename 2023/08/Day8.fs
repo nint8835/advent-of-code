@@ -63,11 +63,9 @@ let solve () =
     let partB =
         network
         |> Map.keys
-        |> Seq.filter (fun key -> key.EndsWith "A")
+        |> Seq.filter _.EndsWith("A")
         |> Seq.toArray
-        |> Array.map (
-            walkNetwork network (fun location -> location.EndsWith "Z") 0
-        )
+        |> Array.map (walkNetwork network _.EndsWith("Z") 0)
         |> Array.map uint64
         |> Array.reduce lcm
 

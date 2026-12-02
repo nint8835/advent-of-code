@@ -52,7 +52,7 @@ let calculateCheapestPosition
     : PositionCost =
     startingPositions
     |> Array.map (calculateTotalCost costMode startingPositions)
-    |> Array.minBy (fun position -> position.cost)
+    |> Array.minBy _.cost
 
 let solve () =
     let partA = inputData |> calculateCheapestPosition Linear
