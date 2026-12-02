@@ -22,7 +22,7 @@ let rec discoverPlotSize
     (seenPoints: Set<int * int>)
     (currentPlot: Plot)
     : Set<int * int> * Plot =
-    if targetPoints |> Array.length = 0 then
+    if targetPoints |> Array.isEmpty then
         seenPoints, currentPlot
     else
         let target = targetPoints |> Array.head

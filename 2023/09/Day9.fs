@@ -12,7 +12,7 @@ let rec extrapolateValue
     (location: ExtrapolationLocation)
     (values: int array)
     : int =
-    if values |> Array.filter ((<>) 0) |> Array.length = 0 then
+    if not (values |> Array.exists ((<>) 0)) then
         0
     else
         let nextLine =
