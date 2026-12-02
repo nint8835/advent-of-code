@@ -18,31 +18,14 @@ let waypointDistance (currentWaypoint: char) (nextWaypoint: char) =
         (waypoints |> String.length) - (currentIndex - nextIndex)
 
 [<TailCall>]
-let rec evaluateProgram
-    (distance: int)
-    (waypointIndex: int)
-    (shouldSort: bool)
-    (input: string)
-    =
+let rec evaluateProgram (distance: int) (waypointIndex: int) (input: string) =
     if input |> String.length = 0 then
         distance
     else
-        let sortedInput =
-            if shouldSort then
-                input
-                |> Seq.sortByDescending (
-                    waypointDistance waypoints.[waypointIndex]
-                )
-                |> Seq.toArray
-                |> Array.map string
-                |> String.concat ""
-            else
-                input
-
-        let nextWaypoint = sortedInput |> Seq.head
+        let nextWaypoint = input |> Seq.head
 
         let remainingInput =
-            sortedInput
+            input
             |> Seq.skip 1
             |> Seq.toArray
             |> Array.map string
@@ -56,9 +39,15 @@ let rec evaluateProgram
         evaluateProgram
             (distance + distanceIncrement)
             nextWaypointIndex
-            shouldSort
             remainingInput
 
 let solve () =
-    evaluateProgram 0 0 false inputData |> printfn "%d"
-    evaluateProgram 0 0 true inputData |> printfn "%d"
+    inputData |> evaluateProgram 0 0 |> printfn "%d"
+
+    inputData
+    |> Seq.sortByDescending (waypointDistance waypoints.[0])
+    |> Seq.toArray
+    |> Array.map string
+    |> String.concat ""
+    |> evaluateProgram 0 0
+    |> printfn "%d"
