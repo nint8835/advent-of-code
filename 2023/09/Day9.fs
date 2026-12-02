@@ -27,8 +27,8 @@ let rec extrapolateValue
         | End -> (values |> Array.last) + extrapolatedNextLineValue
 
 let solve () =
-    let partA = inputData |> Array.map (extrapolateValue End) |> Array.sum
-    let partB = inputData |> Array.map (extrapolateValue Beginning) |> Array.sum
+    let partA = inputData |> Array.sumBy (extrapolateValue End)
+    let partB = inputData |> Array.sumBy (extrapolateValue Beginning)
 
     printfn "%A" partA
     printfn "%A" partB

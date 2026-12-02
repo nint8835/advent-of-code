@@ -85,8 +85,7 @@ let partB =
     |> Array.indexed
     |> Array.filter (fun (_, v) -> v |> Option.isSome)
     |> Array.map (fun (i, v) -> uint64 i, uint64 (v |> Option.get))
-    |> Array.map (fun (i, v) -> i * v)
-    |> Array.sum
+    |> Array.sumBy (fun (i, v) -> i * v)
 
 let solve () : unit =
     partA |> printfn "%d"

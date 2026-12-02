@@ -9,12 +9,6 @@ let inputData =
     |> Array.map (String.split "\n" >> Array.map Set.ofSeq)
 
 let solve () =
-    inputData
-    |> Array.map (Set.unionMany >> Set.count)
-    |> Array.sum
-    |> printfn "%d"
+    inputData |> Array.sumBy (Set.unionMany >> Set.count) |> printfn "%d"
 
-    inputData
-    |> Array.map (Set.intersectMany >> Set.count)
-    |> Array.sum
-    |> printfn "%d"
+    inputData |> Array.sumBy (Set.intersectMany >> Set.count) |> printfn "%d"

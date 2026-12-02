@@ -17,5 +17,5 @@ let partA ((m, n): int * int) : int = 3 * ((1 + n - m) %! 3) + n
 let partB ((m, n): int * int) : int = 3 * (n - 1) + (m + n) %! 3 + 1
 
 let solve () =
-    inputData |> Array.map partA |> Array.sum |> printfn "Part A: %d"
-    inputData |> Array.map partB |> Array.sum |> printfn "Part B: %d"
+    inputData |> Array.sumBy partA |> printfn "Part A: %d"
+    inputData |> Array.sumBy partB |> printfn "Part B: %d"

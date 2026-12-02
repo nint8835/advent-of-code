@@ -26,16 +26,12 @@ let inputIsValid
         |> (=) target)
 
 let partA =
-    inputData
-    |> Array.filter (inputIsValid [| (+); (*) |])
-    |> Array.map fst
-    |> Array.sum
+    inputData |> Array.filter (inputIsValid [| (+); (*) |]) |> Array.sumBy fst
 
 let partB =
     inputData
     |> Array.filter (inputIsValid [| (+); (*); concatOperator |])
-    |> Array.map fst
-    |> Array.sum
+    |> Array.sumBy fst
 
 let solve () : unit =
     partA |> printfn "%d"

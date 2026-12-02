@@ -10,16 +10,14 @@ let partA =
     |> (fun arr -> Array.append arr [| arr.[0] |])
     |> Array.pairwise
     |> Array.filter (fun (a, b) -> a = b)
-    |> Array.map fst
-    |> Array.sum
+    |> Array.sumBy fst
 
 let partB =
     inputData
     |> Array.mapi (fun i x ->
         x, inputData[(inputData.Length / 2 + i) % inputData.Length])
     |> Array.filter (fun (a, b) -> a = b)
-    |> Array.map fst
-    |> Array.sum
+    |> Array.sumBy fst
 
 let solve () =
     partA |> printfn "%d"

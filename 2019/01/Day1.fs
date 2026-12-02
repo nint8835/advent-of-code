@@ -15,9 +15,6 @@ let rec calculateTotalFuel (accumulatedFuel: int) (mass: int) : int =
 
 
 let solve () =
-    inputData
-    |> Array.map (fun mass -> mass / 3 - 2)
-    |> Array.sum
-    |> printfn "%d"
+    inputData |> Array.sumBy (fun mass -> mass / 3 - 2) |> printfn "%d"
 
-    inputData |> Array.map (calculateTotalFuel 0) |> Array.sum |> printfn "%d"
+    inputData |> Array.sumBy (calculateTotalFuel 0) |> printfn "%d"

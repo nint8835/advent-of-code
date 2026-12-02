@@ -30,12 +30,10 @@ let originallySorted, originallyUnsorted =
 let solve () : unit =
     originallySorted
     |> Array.map fst
-    |> Array.map (fun update -> update[update.Length / 2])
-    |> Array.sum
+    |> Array.sumBy (fun update -> update[update.Length / 2])
     |> printfn "%A"
 
     originallyUnsorted
     |> Array.map snd
-    |> Array.map (fun update -> update[update.Length / 2])
-    |> Array.sum
+    |> Array.sumBy (fun update -> update[update.Length / 2])
     |> printfn "%A"

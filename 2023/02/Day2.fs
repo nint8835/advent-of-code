@@ -56,14 +56,12 @@ let solve () =
             maxCounts["red"] <= 12
             && maxCounts["green"] <= 13
             && maxCounts["blue"] <= 14)
-        |> Array.map fst
-        |> Array.sum
+        |> Array.sumBy fst
 
     let partB =
         inputData
-        |> Array.map (fun (_, maxCounts) ->
+        |> Array.sumBy (fun (_, maxCounts) ->
             maxCounts |> Map.values |> Seq.fold (*) 1)
-        |> Array.sum
 
     printfn "%A" partA
     printfn "%A" partB

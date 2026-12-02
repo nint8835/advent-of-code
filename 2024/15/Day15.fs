@@ -72,6 +72,5 @@ let solve () : unit =
     |> Array.fold moveRobot (boxLocations, robotLocation)
     |> fst
     |> Set.toArray
-    |> Array.map (fun (x, y) -> 100 * y + x)
-    |> Array.sum
+    |> Array.sumBy (fun (x, y) -> 100 * y + x)
     |> printfn "%A"

@@ -38,8 +38,7 @@ let partA =
     inputData
     |> Array.map _.MatchCount
     |> Array.filter ((<>) 0)
-    |> Array.map (fun count -> pown 2 (count - 1))
-    |> Array.sum
+    |> Array.sumBy (fun count -> pown 2 (count - 1))
 
 let rec processPartB (currentIndex: int) (cards: Card array) : Card array =
     if currentIndex >= cards.Length then
@@ -70,4 +69,4 @@ let rec processPartB (currentIndex: int) (cards: Card array) : Card array =
 
 let solve () =
     printfn "%A" partA
-    printfn "%A" (processPartB 0 inputData |> Array.map _.Count |> Array.sum)
+    printfn "%A" (processPartB 0 inputData |> Array.sumBy _.Count)

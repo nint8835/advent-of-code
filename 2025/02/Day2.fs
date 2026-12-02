@@ -38,11 +38,9 @@ let idIsInvalidPt2 (targetId: int64) : bool =
 
 let solve () =
     ids
-    |> Array.map (Array.filter idIsInvalidPt1 >> Array.sum)
-    |> Array.sum
+    |> Array.sumBy (Array.filter idIsInvalidPt1 >> Array.sum)
     |> printfn "%d"
 
     ids
-    |> Array.map (Array.filter idIsInvalidPt2 >> Array.sum)
-    |> Array.sum
+    |> Array.sumBy (Array.filter idIsInvalidPt2 >> Array.sum)
     |> printfn "%d"

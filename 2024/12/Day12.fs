@@ -54,7 +54,7 @@ let countCorners (plot: Plot) : int =
     let outerCorners =
         plot.Coordinates
         |> Set.toArray
-        |> Array.map (fun (x, y) ->
+        |> Array.sumBy (fun (x, y) ->
             [|
                 [| x - 1, y; x, y - 1 |]
                 [| x, y - 1; x + 1, y |]
@@ -66,12 +66,11 @@ let countCorners (plot: Plot) : int =
                 |> Array.forall (fun coord ->
                     not (plot.Coordinates |> Set.contains coord)))
             |> Array.length)
-        |> Array.sum
 
     let innerCorners =
         plot.Coordinates
         |> Set.toArray
-        |> Array.map (fun (x, y) ->
+        |> Array.sumBy (fun (x, y) ->
             [|
                 [| x - 1, y; x, y - 1 |], (x - 1, y - 1)
                 [| x, y - 1; x + 1, y |], (x + 1, y - 1)
@@ -84,7 +83,6 @@ let countCorners (plot: Plot) : int =
                     plot.Coordinates |> Set.contains coord)
                 && not (plot.Coordinates |> Set.contains diag))
             |> Array.length)
-        |> Array.sum
 
     innerCorners + outerCorners
 

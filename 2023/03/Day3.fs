@@ -90,10 +90,9 @@ let gears =
     |> Array.concat
 
 let solve () =
-    let partA = partNumbers |> Array.map _.PartNumber |> Array.sum
+    let partA = partNumbers |> Array.sumBy _.PartNumber
 
-    let partB =
-        gears |> Array.filter Option.isSome |> Array.map Option.get |> Array.sum
+    let partB = gears |> Array.filter Option.isSome |> Array.sumBy Option.get
 
     printfn "%A" partA
     printfn "%A" partB

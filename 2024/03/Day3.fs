@@ -18,11 +18,10 @@ let inputData = File.ReadAllText "input.txt"
 let partA =
     inputData
     |> instructionRegex.Matches
-    |> Seq.map (function
+    |> Seq.sumBy (function
         | Do -> 0
         | Dont -> 0
         | Mul(a, b) -> a * b)
-    |> Seq.sum
 
 let partB =
     inputData

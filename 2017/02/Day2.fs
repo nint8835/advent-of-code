@@ -7,20 +7,16 @@ let inputData =
     File.ReadAllLines "input.txt"
     |> Array.map (String.split "\t" >> Array.map int)
 
-let partA =
-    inputData
-    |> Array.map (fun row -> Array.max row - Array.min row)
-    |> Array.sum
+let partA = inputData |> Array.sumBy (fun row -> Array.max row - Array.min row)
 
 let partB =
     inputData
-    |> Array.map (
+    |> Array.sumBy (
         Array.permutations 2
         >> Array.map Array.toTuple2
         >> Array.find (fun (a, b) -> a % b = 0)
         >> fun (a, b) -> a / b
     )
-    |> Array.sum
 
 let solve () =
     partA |> printfn "%d"

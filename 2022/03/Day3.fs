@@ -21,9 +21,8 @@ let calculatePriority
         |> Array.map Set.ofSeq
         |> Array.reduce Set.intersect
         |> Set.toArray
-        |> Array.map getPriority
-        |> Array.sum)
-    |> Array.sum
+        |> Array.sumBy getPriority)
+    |> Array.sumBy id
 
 let partAGroups (input: string[]) : string[][] =
     input

@@ -33,10 +33,6 @@ let searchResult =
     inputData |> Array2D.findIndices ((=) 0) |> Array.map findPeaks
 
 let solve () : unit =
-    searchResult
-    |> Array.map fst
-    |> Array.map Set.count
-    |> Array.sum
-    |> printfn "%A"
+    searchResult |> Array.map fst |> Array.sumBy Set.count |> printfn "%A"
 
-    searchResult |> Array.map snd |> Array.sum |> printfn "%A"
+    searchResult |> Array.sumBy snd |> printfn "%A"
