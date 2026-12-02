@@ -17,22 +17,16 @@ let waypointDistance (currentWaypoint: int) (nextWaypoint: int) =
     else
         (waypoints |> String.length) + distance
 
-[<TailCall>]
-let rec evaluateProgram (distance: int) (waypointIndex: int) (input: int[]) =
-    if input |> Array.isEmpty then
-        distance
-    else
-        let nextWaypoint = input |> Array.head
-        let remainingInput = input |> Array.skip 1
-
-        let distanceIncrement = waypointDistance waypointIndex nextWaypoint
-
-        evaluateProgram
-            (distance + distanceIncrement)
-            nextWaypoint
-            remainingInput
+let evaluateProgram (input: int[]) : int =
+    input
+    |> Array.fold
+        (fun (distance, waypointIndex) nextWaypoint ->
+            let distanceIncrement = waypointDistance waypointIndex nextWaypoint
+            distance + distanceIncrement, nextWaypoint)
+        (0, 0)
+    |> fst
 
 let solve () =
-    inputData |> evaluateProgram 0 0 |> printfn "%d"
+    inputData |> evaluateProgram |> printfn "%d"
 
-    inputData |> Array.sortDescending |> evaluateProgram 0 0 |> printfn "%d"
+    inputData |> Array.sortDescending |> evaluateProgram |> printfn "%d"
