@@ -16,8 +16,8 @@ type Axis =
 
 let getMaxCoord (axis: Axis) (lineEnds: int[][][]) =
     lineEnds
-    |> Array.map (fun line -> line |> Array.map (fun pair -> pair.[int axis]))
-    |> Array.concat
+    |> Array.collect (fun line ->
+        line |> Array.map (fun pair -> pair.[int axis]))
     |> Array.max
 
 let lineEnds = inputData |> getLineEnds

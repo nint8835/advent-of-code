@@ -23,12 +23,11 @@ let findAntipoles (stepStart: int) (stepEnd: int) : int =
         coords
         |> Array.permutations 2
         |> Array.map Array.toTuple2
-        |> Array.map (fun (a, b) ->
+        |> Array.collect (fun (a, b) ->
             let run, rise = Tuple.subtract2 b a
 
             [| stepStart..stepEnd |]
             |> Array.map (fun step -> Tuple.add2 a (run * step, rise * step)))
-        |> Array.concat
         |> Set.ofArray)
     |> Set.unionMany
     |> Set.filter (fun (x, y) ->

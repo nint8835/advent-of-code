@@ -17,7 +17,7 @@ let checkRange
     (requiredStr: string)
     : (int * int)[] =
     xCoords
-    |> Array.map (fun x ->
+    |> Array.collect (fun x ->
         yCoords
         |> Array.filter (fun y ->
             let value =
@@ -27,7 +27,6 @@ let checkRange
 
             value = requiredStr || value = String.reverse requiredStr)
         |> Array.map (fun y -> (x, y)))
-    |> Array.concat
 
 let horizontalOccurrences =
     checkRange

@@ -90,9 +90,8 @@ let countCorners (plot: Plot) : int =
 
 let plots =
     [| 0 .. inputHeight - 1 |]
-    |> Array.map (fun y ->
-        [| 0 .. inputWidth - 1 |] |> Array.map (fun x -> (x, y)))
-    |> Array.concat
+    |> Array.collect (fun y ->
+        [| 0 .. inputWidth - 1 |] |> Array.map (fun x -> x, y))
     |> Array.fold
         (fun (seenPoints, plots) target ->
             if seenPoints |> Set.contains target then

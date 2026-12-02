@@ -20,8 +20,7 @@ let robotLocation = grid |> Array2D.findIndices ((=) "@") |> Array.head
 let movements =
     movementLines
     |> String.split "\n"
-    |> Array.map (Seq.map string >> Seq.toArray)
-    |> Array.concat
+    |> Array.collect (Seq.map string >> Seq.toArray)
 
 let getOffset (movement: string) : int * int =
     match movement with
@@ -44,7 +43,7 @@ let rec findBoxLineEnd
         currentLocation
 
 let moveRobot
-    ((boxLocations: Set<int * int>, (robotLocation: int * int)))
+    ((boxLocations: Set<int * int>, robotLocation: int * int))
     (movement: string)
     : Set<int * int> * (int * int) =
     printfn "%A" robotLocation

@@ -10,8 +10,7 @@ let rules =
     ruleLines
     |> String.split "\n"
     |> Array.map (String.split "|" >> Array.map int >> Array.toTuple2)
-    |> Array.map (fun (a, b) -> [| (a, b), -1; (b, a), 1 |])
-    |> Array.concat
+    |> Array.collect (fun (a, b) -> [| (a, b), -1; (b, a), 1 |])
     |> Map.ofArray
 
 let updates =

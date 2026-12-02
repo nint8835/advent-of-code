@@ -28,8 +28,7 @@ let performBlinks (count: int) : uint64 =
     |> Array.fold
         (fun nums _ ->
             nums
-            |> Array.map (fun (k, v) -> blink k v)
-            |> Array.concat
+            |> Array.collect (fun (k, v) -> blink k v)
             |> Array.groupBy fst
             |> Array.map (fun (k, countArrs) ->
                 k, countArrs |> Array.sumBy snd))
