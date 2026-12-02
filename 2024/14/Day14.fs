@@ -76,7 +76,7 @@ let solve () : unit =
         (fun robots i ->
             let surface =
                 SKSurface.Create(
-                    new SKImageInfo(
+                    SKImageInfo(
                         areaWidth,
                         areaHeight,
                         SKColorType.Rgba8888,
@@ -92,7 +92,7 @@ let solve () : unit =
             |> Set.ofArray
             |> Set.iter (fun (x, y) ->
                 canvas.DrawPoint(
-                    new SKPoint(float32 x, float32 y),
+                    SKPoint(float32 x, float32 y),
                     new SKPaint(Color = SKColors.Black, StrokeWidth = 0.0f)
                 ))
 

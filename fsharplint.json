@@ -28,7 +28,7 @@
     "patternMatchClauseIndentation": { "enabled": false },
     "patternMatchExpressionIndentation": { "enabled": false },
     "recursiveAsyncFunction": { "enabled": false },
-    "redundantNewKeyword": { "enabled": false },
+    "redundantNewKeyword": { "enabled": true },
     "nestedStatements": {
         "enabled": false,
         "config": {
