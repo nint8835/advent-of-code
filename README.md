@@ -13,4 +13,4 @@ My solutions to [Advent of Code](https://adventofcode.com/).
 | [2023](https://adventofcode.com/2023) | 17 | F# | [Solutions](./2023) |
 | [2024](https://adventofcode.com/2024) | 30 | F# | [Solutions](./2024) |
 | [2025](https://adventofcode.com/2025) | 14 | F# | [Solutions](./2025) |
-| [2026](https://adventofcode.com/2026) | 4 | F# | [Solutions](./2026) |
+| [2026](https://adventofcode.com/2026) | 5 | F# | [Solutions](./2026) |
