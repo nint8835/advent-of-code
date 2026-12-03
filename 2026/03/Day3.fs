@@ -8,7 +8,7 @@ let treeIndices = inputData |> Array2D.findIndices ((=) '#') |> Set.ofArray
 
 let countSquares () =
     let squares =
-        [|
+        seq {
             for x1, y1 in treeIndices do
                 for x2, y2 in treeIndices do
                     let dx = x2 - x1
@@ -21,15 +21,12 @@ let countSquares () =
                         && treeIndices |> Set.contains (x2 - dy, y2 + dx)
                     then
                         yield dy = 0
-        |]
+        }
 
     squares
-    |> Array.fold
+    |> Seq.fold
         (fun (straight, all) currentIsStraight ->
-            if currentIsStraight then
-                straight + 1, all + 1
-            else
-                straight, all + 1)
+            (if currentIsStraight then straight + 1 else straight), all + 1)
         (0, 0)
 
 let solve () =
