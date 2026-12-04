@@ -19,12 +19,9 @@ let waypointDistance (currentWaypoint: int) (nextWaypoint: int) =
 
 let evaluateProgram (input: int[]) : int =
     input
-    |> Array.fold
-        (fun (distance, waypointIndex) nextWaypoint ->
-            let distanceIncrement = waypointDistance waypointIndex nextWaypoint
-            distance + distanceIncrement, nextWaypoint)
-        (0, 0)
-    |> fst
+    |> Array.append [| 0 |]
+    |> Array.pairwise
+    |> Array.sumBy (fun (current, next) -> waypointDistance current next)
 
 let solve () =
     inputData |> evaluateProgram |> printfn "%d"
