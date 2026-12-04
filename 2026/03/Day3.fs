@@ -20,7 +20,7 @@ let countSquares () =
                     && treeIndices |> Set.contains (x1 - dy, y1 + dx)
                     && treeIndices |> Set.contains (x2 - dy, y2 + dx)
                 then
-                    yield Convert.ToInt32((dy = 0))
+                    yield dy = 0 |> Convert.ToInt32
     }
     |> Seq.fold
         (fun (straight, all) straightN -> straight + straightN, all + 1)
