@@ -5,3 +5,4 @@
 | [01](https://adventofcode.com/2026/day/01) | 2 | F# | [Solution](./01) |
 | [02](https://adventofcode.com/2026/day/02) | 2 | F# | [Solution](./02) |
 | [03](https://adventofcode.com/2026/day/03) | 2 | F# | [Solution](./03) |
+| [04](https://adventofcode.com/2026/day/04) | 2 | F# | [Solution](./04) |
